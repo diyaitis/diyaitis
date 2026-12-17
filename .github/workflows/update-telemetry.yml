@@ -1,0 +1,54 @@
+# Daily public telemetry: observatory, Lumi status and the Starlight Garden.
+# Public data only. Commits only when the rendered output changed. Pushes made with the workflow
+# token never trigger other workflows, so this cannot loop.
+name: update-telemetry
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-telemetry
+  cancel-in-progress: false
+
+jobs:
+  telemetry:
+    if: github.repository == 'diyaitis/diyaitis'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # commit the regenerated SVGs and data/telemetry.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch public data and render
+        run: node scripts/generate-telemetry.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Validate generated artwork
+        run: node scripts/validate-assets.mjs assets/generated
+
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- assets/generated data/telemetry.json; then
+            echo "No telemetry changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/generated data/telemetry.json
+          git commit -m "chore(telemetry): refresh public telemetry [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

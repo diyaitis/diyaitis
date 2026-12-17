@@ -1,0 +1,81 @@
+{
+  "name": "Diya Chiniwala",
+  "username": "diyaitis",
+  "identity": "Software Engineering • GenAI • Agentic Systems",
+  "tagline": "Building intelligent systems, thoughtful interfaces and reliable software.",
+  "typing": [
+    "Building intelligent AI systems",
+    "Engineering reliable backends",
+    "Designing thoughtful digital experiences",
+    "Exploring agentic workflows"
+  ],
+  "about": {
+    "greeting": "Hi, I'm Diya.",
+    "intro": "I'm a software engineering student who builds retrieval-grounded GenAI assistants, event-driven backends and full-stack products. I like taking an idea from its first problem statement to a working, tested and well-documented system.",
+    "experience": "Previously: Software Engineering Intern @ ThoughtIn & Amazon",
+    "experienceSource": "The profile's previous README and its commit history (2026-09-03), written by the account owner, and confirmed by the owner on 2026-12-17.",
+    "domains": [
+      {
+        "title": "Applied AI & agents",
+        "detail": "RAG, LLM provider routing, agent environments",
+        "evidence": [
+          "lenny-growth-assistant",
+          "Openenv-hackathon"
+        ]
+      },
+      {
+        "title": "Backend & event systems",
+        "detail": "Idempotent webhooks, Redis Streams, LISTEN/NOTIFY",
+        "evidence": [
+          "eve-diagnostics-booking",
+          "purplle-store-intelligence",
+          "realtime-orders"
+        ]
+      },
+      {
+        "title": "Full-stack products",
+        "detail": "React and Next.js apps on FastAPI, Express or Django APIs",
+        "evidence": [
+          "mini-design-canvas",
+          "book-manager",
+          "carbonflow-esg-platform",
+          "lenny-growth-assistant"
+        ]
+      },
+      {
+        "title": "Vision & data pipelines",
+        "detail": "YOLOv8 + ByteTrack, ingestion and normalisation",
+        "evidence": [
+          "purplle-store-intelligence",
+          "carbonflow-esg-platform",
+          "deepfake-pipeline"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "github": "https://github.com/diyaitis",
+    "linkedin": "https://linkedin.com/in/diya-chiniwala-b68a1a259",
+    "email": "mailto:diya.chiniwala@gmail.com",
+    "emailAddress": "diya.chiniwala@gmail.com",
+    "linksSource": "Preserved from the previous profile README and the GitHub profile's website field."
+  },
+  "footer": {
+    "line1": "Still curious. Still creating.",
+    "line2": "See you in the next orbit."
+  },
+  "telemetry": {
+    "excludeRepos": [
+      "diyaitis",
+      "purelane-shopify"
+    ],
+    "excludeReasons": {
+      "diyaitis": "this profile repository (generator scripts, not a project)",
+      "purelane-shopify": "a Shopify Dawn theme; almost all of its code is the upstream theme"
+    },
+    "forkPaths": {
+      "solari-cookbook": "examples/price-watcher-ts/"
+    },
+    "forkNote": "Forks are skipped except for the folder the owner wrote."
+  }
+}

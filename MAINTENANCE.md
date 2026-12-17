@@ -26,7 +26,7 @@ Preview any SVG at an exact moment of its animation: `node scripts/preview.mjs a
 | Workflow | Trigger | What it does | Permissions |
 | --- | --- | --- | --- |
 | `validate-profile.yml` | pull requests, pushes to `main`, manual | rebuilds everything and fails if the committed artwork or README differs from what the scripts produce; validates every SVG; runs the tests; checks local links and anchors | `contents: read` |
-| `update-telemetry.yml` | daily 03:17 UTC, manual | runs `generate-telemetry.mjs` with the workflow token, validates the generated SVGs, commits **only if** they or `data/telemetry.json` changed | `contents: write` (job only) |
+| `update-telemetry.yml` | daily 03:17 UTC, manual | runs `generate-telemetry.mjs` with the workflow token, validates the generated SVGs and their static twins, commits **only if** they or `data/telemetry.json` changed | `contents: write` (job only) |
 | `update-contributions.yml` | every 12 h, manual, and when its own file changes | renders the contribution snake in the profile palette with Platane/snk and publishes it to the `output` branch | `contents: write` (job only) |
 
 Every action is pinned to a full commit SHA, with the release noted in a comment. To update one, look up the new release's commit (`gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`) and replace the SHA and comment. `tests/workflows.test.mjs` rejects unpinned actions.
@@ -59,5 +59,5 @@ Each section is fetched independently. When one fails (rate limit, timeout, mark
 
 - GitHub's image proxy caches README images for a while, so a fresh telemetry commit can take minutes to show up.
 - All SVGs are wide illustrations. On a phone, the 1200-wide cards scale down and their small labels get hard to read. The text links under each card and the alt text carry the same information.
-- `prefers-reduced-motion` inside an `<img>` SVG depends on the browser passing the media query through (checked in Chromium-based Edge; see VERIFICATION.md). The `<picture>` static sources cover the hero and footer either way.
+- `prefers-reduced-motion` inside an `<img>` SVG depends on the browser passing the preference through. The README therefore serves a static twin (`assets/static/`) for every animated image through `<picture>`, which the page itself evaluates. `npm run build` regenerates the twins and removes stale ones; the telemetry job writes twins for the generated cards.
 - The calendar scraper depends on GitHub's markup (`data-date`, `data-level` and tooltips). If GitHub changes it, the parser refuses to guess: it throws, the last good data is kept, and the fallback runs inside Actions.

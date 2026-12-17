@@ -15,7 +15,7 @@
 //   events     GET /users/:user/events/public
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ROOT, writeAtomic } from './lib/svg.mjs';
+import { ROOT, writeAtomic, toStatic, staticPath } from './lib/svg.mjs';
 import { bytesByLanguage, mergeLanguageTotals, parseCalendarHtml, isoDate, LEVELS } from './lib/telemetry.mjs';
 
 const profile = JSON.parse(readFileSync(resolve(ROOT, 'data/profile.json'), 'utf8'));
@@ -148,7 +148,10 @@ export async function run({ offline = false, today = isoDate(), cachePath = CACH
     'assets/generated/mascot-status.svg': renderMascotStatus(data, asOf).svg,
   };
   if (!offline) writeAtomic(cachePath, JSON.stringify(data, null, 1) + '\n');
-  for (const [p, svg] of Object.entries(outputs)) writeAtomic(resolve(outDir, p), svg);
+  for (const [p, svg] of Object.entries(outputs)) {
+    writeAtomic(resolve(outDir, p), svg);
+    writeAtomic(resolve(outDir, staticPath(p)), toStatic(svg)); // reduced-motion twin used by the README
+  }
   return { report, asOf, files: Object.keys(outputs) };
 }
 

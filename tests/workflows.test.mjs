@@ -31,7 +31,7 @@ for (const f of files) {
 
 test('the telemetry job commits only on change and cannot recurse', () => {
   const text = readFileSync(resolve(dir, 'update-telemetry.yml'), 'utf8');
-  assert.match(text, /git diff --quiet -- assets\/generated data\/telemetry\.json/);
+  assert.match(text, /git diff --quiet -- assets\/generated assets\/static\/generated data\/telemetry\.json/);
   assert.match(text, /\[skip ci\]/);
   const wf = load(text);
   assert.deepEqual(Object.keys(wf.on).sort(), ['schedule', 'workflow_dispatch'], 'no push trigger');

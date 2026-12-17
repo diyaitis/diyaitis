@@ -100,6 +100,18 @@ export const REDUCED_MOTION_CSS =
   '.rm-show{display:none}' +
   '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rm-hide{display:none!important}.rm-show{display:inline!important}}';
 
+/** CSS that freezes a document in its reduced-motion state regardless of media support. */
+export const FORCE_STATIC_CSS = '*{animation:none!important;transition:none!important}.rm-hide{display:none!important}.rm-show{display:inline!important}';
+export const isAnimated = (svg) => /@keyframes|<animate|<set\b/.test(svg);
+/** Static twin of an animated SVG: identical artwork, frozen exactly as reduced motion shows it. */
+export function toStatic(svg) {
+  const i = svg.indexOf('</style>');
+  if (i < 0) throw new Error('toStatic: document has no <style>');
+  return svg.slice(0, i) + FORCE_STATIC_CSS + svg.slice(i);
+}
+/** Path of the static twin for an asset path (assets/x/y.svg -> assets/static/x/y.svg). */
+export const staticPath = (rel) => rel.replace(/^assets\//, 'assets/static/');
+
 /**
  * Wrap content into a standalone, accessible SVG document.
  * Text is outlined, so `title` + `desc` carry the readable content for assistive tech.

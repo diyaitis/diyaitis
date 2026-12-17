@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Assembles README.md from data/*.json so text links, alt text and artwork never drift apart.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, unlinkSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ROOT, writeAtomic } from './lib/svg.mjs';
+import { ROOT, writeAtomic, isAnimated, toStatic, staticPath } from './lib/svg.mjs';
 import { HEADINGS, PILLS } from './art/chrome.mjs';
+import { createTypesetter } from './lib/type.mjs';
+import { C, doc, h } from './lib/svg.mjs';
 
 const profile = JSON.parse(readFileSync(resolve(ROOT, 'data/profile.json'), 'utf8'));
 const projects = JSON.parse(readFileSync(resolve(ROOT, 'data/projects.json'), 'utf8'));
@@ -12,16 +14,42 @@ const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').rep
 const repoUrl = (p) => `https://github.com/${U}/${p.repo}${p.path ? `/${p.path}` : ''}`;
 const heading = (id) => HEADINGS.find((x) => x.id === id);
 
-const themed = (base, alt, { width = '100%' } = {}) =>
-  `<picture>\n  <source media="(prefers-color-scheme: light)" srcset="${base}-light.svg">\n  <img src="${base}-dark.svg" width="${width}" alt="${attr(alt)}">\n</picture>`;
+// Every animated image gets a static twin in assets/static/, served through <picture> when the
+// visitor prefers reduced motion. The page evaluates that media query, so it works even where a
+// browser does not forward the preference into SVG-as-image documents.
+const staticTwins = new Set();
+const twin = (rel) => {
+  if (rel.startsWith('http')) return null;
+  const known = { 'assets/hero/celestial-hero.svg': 'assets/hero/celestial-hero-static.svg', 'assets/sections/footer.svg': 'assets/sections/footer-static.svg' };
+  if (known[rel]) return known[rel];
+  const svg = readFileSync(resolve(ROOT, rel), 'utf8');
+  if (!isAnimated(svg)) return null;
+  const out = staticPath(rel);
+  writeAtomic(resolve(ROOT, out), toStatic(svg));
+  staticTwins.add(out);
+  return out;
+};
+const RM = '(prefers-reduced-motion: reduce)';
+const LIGHT = '(prefers-color-scheme: light)';
+const picture = ({ dark, light, alt, width = '100%', height, indent = '' }) => {
+  const sources = [];
+  const sd = twin(dark), sl = light ? twin(light) : null;
+  if (light && sl) sources.push(`<source media="${RM} and ${LIGHT}" srcset="${sl}">`);
+  if (light) sources.push(`<source media="${LIGHT}" srcset="${light}">`);
+  if (sd) sources.push(`<source media="${RM}" srcset="${sd}">`);
+  const img = `<img src="${dark}"${height ? ` height="${height}"` : ` width="${width}"`} alt="${attr(alt)}">`;
+  if (!sources.length) return indent + img;
+  return [`<picture>`, ...sources.map((x) => `  ${x}`), `  ${img}`, `</picture>`].map((l) => indent + l).join('\n');
+};
+const themed = (base, alt, opts = {}) => picture({ dark: `${base}-dark.svg`, light: `${base}-light.svg`, alt, ...opts });
 
 const section = (id) => {
   const hd = heading(id);
   return `<a id="${id}"></a>\n<h2 align="center">\n${themed(`assets/headings/${id}`, `${hd.over.replace(/ · /, ' · ')}: ${hd.title}`)}\n</h2>`;
 };
 const divider = (name, alt) => `<p align="center">\n${themed(`assets/dividers/${name}`, alt)}\n</p>`;
-const motionSafe = (src, staticSrc, alt) =>
-  `<picture>\n  <source media="(prefers-reduced-motion: reduce)" srcset="${staticSrc}">\n  <img src="${src}" width="100%" alt="${attr(alt)}">\n</picture>`;
+const motionSafe = (src, _staticSrc, alt) => picture({ dark: src, alt });
+const image = (src, alt, opts = {}) => picture({ dark: src, alt, ...opts });
 
 const LINKS = {
   linkedin: profile.links.linkedin,
@@ -30,8 +58,16 @@ const LINKS = {
 };
 const pill = (p) => {
   const href = p.social ? LINKS[p.id] : `#${p.id}`;
-  return `<a href="${href}"><img src="assets/nav/${p.id}.svg" height="46" alt="${attr(p.label)}"></a>`;
+  return `<a href="${href}">${picture({ dark: `assets/nav/${p.id}.svg`, alt: p.label, height: 46 }).replace(/\n\s*/g, '')}</a>`;
 };
+
+// The contribution snake is an external animation with no static form, so reduced-motion visitors
+// get this quiet note instead (the Starlight Garden above already shows the same calendar).
+{
+  const T = createTypesetter('z');
+  const body = [T.text('The contribution snake is resting while reduced motion is on.', { font: 'sans5', size: 16, x: 600, y: 34, anchor: 'middle', fill: C.mist })];
+  writeAtomic(resolve(ROOT, 'assets/static/snake-resting.svg'), doc({ w: 1200, h: 56, title: 'Contribution snake paused', desc: 'The animated contribution snake is replaced by this note when reduced motion is preferred.', defs: [T.defs()], body }));
+}
 
 const out = [];
 out.push(`<!--
@@ -53,7 +89,7 @@ ${PILLS.filter((p) => p.social).map(pill).join('\n')}
 
 out.push(divider('floral', 'A floral divider of blush blossoms and lavender vines'));
 out.push(section('about'));
-out.push(`<p align="center">\n  <img src="assets/sections/about.svg" width="100%" alt="${attr(`${profile.about.greeting} ${profile.about.intro} ${profile.about.experience}. Focus areas: ${profile.about.domains.map((d) => `${d.title} (${d.detail})`).join('; ')}.`)}">\n</p>\n`);
+out.push(`<p align="center">\n${image('assets/sections/about.svg', `${profile.about.greeting} ${profile.about.intro} ${profile.about.experience}. Focus areas: ${profile.about.domains.map((d) => `${d.title} (${d.detail})`).join('; ')}.`, { indent: '  ' })}\n</p>\n`);
 
 out.push(divider('crescent', 'A crescent moon divider'));
 out.push(section('projects'));
@@ -63,7 +99,7 @@ projects.flagships.forEach((p) => {
   if (p.links?.demo) links.push(`<a href="${p.links.demo}">Live demo${p.demoNote ? ' (Hugging Face Space)' : ''}</a>`);
   if (p.links?.docs) links.push(`<a href="${p.links.docs}">Architecture notes</a>`);
   out.push(`<p align="center">
-  <a href="${repoUrl(p)}"><img src="assets/projects/${p.id}.svg" width="100%" alt="${attr(`${p.name} (${p.kind}). ${p.description}`)}"></a>
+  <a href="${repoUrl(p)}">${image(`assets/projects/${p.id}.svg`, `${p.name} (${p.kind}). ${p.description}`).replace(/\n\s*/g, '')}</a>
   <br>
   ${links.join(' &nbsp;·&nbsp; ')}${p.disclaimer ? `\n  <br><sub>${attr(p.disclaimer)}</sub>` : ''}
 </p>
@@ -75,39 +111,40 @@ out.push(section('lab'));
 out.push('<p align="center"><sub>Smaller builds: assignments, components and learning labs.</sub></p>\n');
 for (let i = 0; i < projects.lab.length; i += 2) {
   const pair = projects.lab.slice(i, i + 2);
-  out.push(`<p align="center">\n${pair.map((p) => `  <a href="${repoUrl(p)}"><img src="assets/lab/${p.id}.svg" width="49%" alt="${attr(`${p.name} (${p.kind}). ${p.description}`)}"></a>`).join('\n')}\n</p>`);
+  out.push(`<p align="center">\n${pair.map((p) => `  <a href="${repoUrl(p)}">${image(`assets/lab/${p.id}.svg`, `${p.name} (${p.kind}). ${p.description}`, { width: '49%' }).replace(/\n\s*/g, '')}</a>`).join('\n')}\n</p>`);
 }
 out.push(`
 <p align="center">
-  <img src="assets/sections/constellation.svg" width="100%" alt="Portfolio constellation: every public project as a star in four domains (Applied AI, Backend systems, Full-stack applications, Data and computer vision). The projects are independent; lines only show grouping.">
+${image('assets/sections/constellation.svg', `Portfolio constellation: every public project as a star in four domains (Applied AI, Backend systems, Full-stack applications, Data and computer vision). The projects are independent; lines only show grouping.`, { indent: '  ' })}
 </p>
 `);
 
 out.push(divider('shooting', 'A shooting star divider'));
 out.push(section('technology'));
 out.push(`<p align="center">
-  <img src="assets/sections/skill-atlas.svg" width="100%" alt="${attr(`Skill atlas. ${projects.skills.clusters.map((c) => `${c.title}: ${c.items.map((i) => i.name).join(', ')}`).join('. ')}. Spring Boot is listed from the GitHub bio; every other technology appears in public repositories.`)}">
+${image('assets/sections/skill-atlas.svg', `Skill atlas. ${projects.skills.clusters.map((c) => `${c.title}: ${c.items.map((i) => i.name).join(', ')}`).join('. ')}. Spring Boot is listed from the GitHub bio; every other technology appears in public repositories.`, { indent: '  ' })}
 </p>
 `);
 out.push(divider('pixel', 'A pixel-art divider'));
 out.push(`<p align="center">
-  <img src="assets/sections/coding-studio.svg" width="100%" alt="Pixel-art celestial coding studio: a moonlit window, a telescope, a bookshelf, fairy lights and a desk where pixel Lumi sits beside a monitor full of code.">
+${image('assets/sections/coding-studio.svg', `Pixel-art celestial coding studio: a moonlit window, a telescope, a bookshelf, fairy lights and a desk where pixel Lumi sits beside a monitor full of code.`, { indent: '  ' })}
 </p>
 `);
 
 out.push(divider('orbit', 'An orbit divider'));
 out.push(section('activity'));
 out.push(`<p align="center">
-  <img src="assets/generated/observatory.svg" width="100%" alt="Public GitHub telemetry, refreshed daily by GitHub Actions: public repositories, public contributions and active days in the last 12 months, longest streak, languages by source bytes and contributions by weekday. Private work is not shown.">
-  <img src="assets/generated/mascot-status.svg" width="100%" alt="Lumi's status, chosen from the latest public GitHub activity and refreshed daily.">
+${image('assets/generated/observatory.svg', `Public GitHub telemetry, refreshed daily by GitHub Actions: public repositories, public contributions and active days in the last 12 months, longest streak, languages by source bytes and contributions by weekday. Private work is not shown.`, { indent: '  ' })}
+${image('assets/generated/mascot-status.svg', `Lumi's status, chosen from the latest public GitHub activity and refreshed daily.`, { indent: '  ' })}
 </p>
 
 ${section('garden')}
 <p align="center">
-  <img src="assets/generated/garden.svg" width="100%" alt="The Starlight Garden: one flower per day of the public contribution calendar, bigger blooms on busier days, with Lumi watering the newest week.">
+${image('assets/generated/garden.svg', `The Starlight Garden: one flower per day of the public contribution calendar, bigger blooms on busier days, with Lumi watering the newest week.`, { indent: '  ' })}
 </p>
 <p align="center">
   <picture>
+    <source media="${RM}" srcset="assets/static/snake-resting.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${U}/${U}/output/github-snake-dark.svg">
     <img src="https://raw.githubusercontent.com/${U}/${U}/output/github-snake.svg" width="100%" alt="A blush snake eating the public contribution grid.">
   </picture>
@@ -129,4 +166,9 @@ ${PILLS.filter((p) => p.social).map((p) => '  ' + pill(p)).join('\n')}
 `);
 
 writeAtomic(resolve(ROOT, 'README.md'), out.join('\n'));
+
+// Remove static twins whose source is no longer used, so assets/static never drifts.
+staticTwins.add('assets/static/snake-resting.svg');
+const walk = (d) => readdirSync(d).flatMap((n) => { const p = `${d}/${n}`; return statSync(resolve(ROOT, p)).isDirectory() ? walk(p) : [p]; });
+for (const f of walk('assets/static')) if (!staticTwins.has(f)) { unlinkSync(resolve(ROOT, f)); console.log(`  removed stale ${f}`); }
 console.log('  readme       README.md');

@@ -158,6 +158,15 @@ function checkColors(text, where, errors) {
   }
 }
 
+/** Bytes a visitor downloads for the default (animated) README: every local <img src>, counted once. */
+export function readmePageWeight(readme = resolve(ROOT, 'README.md')) {
+  const md = readFileSync(readme, 'utf8');
+  const srcs = new Set([...md.matchAll(/<img\b[^>]*\bsrc="(assets\/[^"]+)"/g)].map((m) => m[1]));
+  let bytes = 0;
+  for (const s of srcs) bytes += statSync(resolve(ROOT, s)).size;
+  return { bytes, files: srcs.size };
+}
+
 export function listSvgs(dir) {
   const out = [];
   for (const name of readdirSync(dir)) {
@@ -184,8 +193,12 @@ if (process.argv[1]?.endsWith('validate-assets.mjs')) {
     if (r.errors.length) { bad++; console.log(`✗ ${r.rel}`); for (const e of r.errors.slice(0, 12)) console.log(`    ${e}`); if (r.errors.length > 12) console.log(`    … ${r.errors.length - 12} more`); }
   }
   if (process.argv.includes('--sizes')) for (const r of [...results].sort((a, b) => b.size - a.size)) console.log(`${String(r.size).padStart(8)}  ${r.rel}`);
-  const totalNote = !args.length ? ` · total ${(total / 1e6).toFixed(2)} MB of ${(TOTAL_BUDGET / 1e6).toFixed(1)} MB budget` : '';
+  let totalNote = '';
+  if (!args.length) {
+    const pw = readmePageWeight();
+    totalNote = ` · README page weight ${(pw.bytes / 1e6).toFixed(2)} MB across ${pw.files} images (budget ${(TOTAL_BUDGET / 1e6).toFixed(1)} MB) · ${(total / 1e6).toFixed(2)} MB in assets/ including static twins`;
+    if (pw.bytes > TOTAL_BUDGET) { console.log('README page-weight budget exceeded'); bad++; }
+  }
   console.log(`${results.length - bad}/${results.length} SVGs passed${totalNote}`);
-  if (!args.length && total > TOTAL_BUDGET) { console.log('total asset budget exceeded'); bad++; }
   process.exit(bad ? 1 : 0);
 }

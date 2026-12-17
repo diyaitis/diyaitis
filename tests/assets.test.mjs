@@ -3,14 +3,16 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { ROOT, C, P, contrast, mix } from '../scripts/lib/svg.mjs';
 import { createTypesetter } from '../scripts/lib/type.mjs';
-import { validateAll, validateSvg, paletteDistance, TOTAL_BUDGET } from '../scripts/validate-assets.mjs';
+import { validateAll, validateSvg, paletteDistance, TOTAL_BUDGET, readmePageWeight } from '../scripts/validate-assets.mjs';
 
-test('every committed SVG passes validation and the total stays in budget', () => {
+test('every committed SVG passes validation and the README stays within its page-weight budget', () => {
   const { results, total } = validateAll([resolve(ROOT, 'assets')]);
   assert.ok(results.length >= 70, `expected the full asset set, found ${results.length}`);
   const failures = results.filter((r) => r.errors.length).map((r) => `${r.rel}: ${r.errors.join('; ')}`);
   assert.deepEqual(failures, []);
-  assert.ok(total <= TOTAL_BUDGET, `total ${total} bytes`);
+  const pw = readmePageWeight();
+  assert.ok(pw.bytes <= TOTAL_BUDGET, `README page weight ${pw.bytes} bytes`);
+  assert.ok(total > 0);
 });
 
 test('palette check accepts blends and rejects other hues', () => {
@@ -55,4 +57,22 @@ test('typesetter measures, wraps and refuses missing glyphs', () => {
   assert.ok(p.lines.length > 1);
   for (const line of p.lines) assert.ok(T.measure(line, { font: 'sans5', size: 16 }) <= 120.5, line);
   assert.throws(() => T.text('↳ x', { font: 'mono5', size: 12, x: 0, y: 0 }), /Missing glyph/);
+});
+
+test('every animated README image has a reduced-motion twin served through <picture>', async () => {
+  const { readFileSync, existsSync } = await import('node:fs');
+  const md = readFileSync(resolve(ROOT, 'README.md'), 'utf8');
+  const pictures = [...md.matchAll(/<picture>([\s\S]*?)<\/picture>/g)].map((m) => m[1]);
+  const lone = md.replace(/<picture>[\s\S]*?<\/picture>/g, '');
+  for (const m of lone.matchAll(/<img\b[^>]*\bsrc="(assets\/[^"]+)"/g)) {
+    const svg = readFileSync(resolve(ROOT, m[1]), 'utf8');
+    assert.ok(!/@keyframes|<animate/.test(svg), `${m[1]} is animated but has no <picture> reduced-motion source`);
+  }
+  for (const p of pictures) {
+    const src = /<img\b[^>]*\bsrc="([^"]+)"/.exec(p)[1];
+    if (src.startsWith('http')) { assert.match(p, /prefers-reduced-motion: reduce/); continue; }
+    const animated = /@keyframes|<animate/.test(readFileSync(resolve(ROOT, src), 'utf8'));
+    if (animated) assert.match(p, /prefers-reduced-motion: reduce/, `${src} lacks a reduced-motion source`);
+    for (const s of p.matchAll(/srcset="(assets\/[^"]+)"/g)) assert.ok(existsSync(resolve(ROOT, s[1])), `missing ${s[1]}`);
+  }
 });

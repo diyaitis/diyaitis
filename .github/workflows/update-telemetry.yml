@@ -38,17 +38,17 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Validate generated artwork
-        run: node scripts/validate-assets.mjs assets/generated
+        run: node scripts/validate-assets.mjs assets/generated assets/static/generated
 
       - name: Commit if anything changed
         run: |
-          if git diff --quiet -- assets/generated data/telemetry.json; then
+          if git diff --quiet -- assets/generated assets/static/generated data/telemetry.json; then
             echo "No telemetry changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/generated data/telemetry.json
+          git add assets/generated assets/static/generated data/telemetry.json
           git commit -m "chore(telemetry): refresh public telemetry [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

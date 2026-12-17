@@ -26,172 +26,218 @@
 
 <p align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/dividers/floral-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/dividers/floral-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/dividers/floral-dark.svg">
   <img src="assets/dividers/floral-dark.svg" width="100%" alt="A floral divider of blush blossoms and lavender vines">
 </picture>
 </p>
 <a id="about"></a>
 <h2 align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/headings/about-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/headings/about-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/headings/about-dark.svg">
   <img src="assets/headings/about-dark.svg" width="100%" alt="01 · ABOUT: The Engineer Behind the Stars">
 </picture>
 </h2>
 <p align="center">
-  <img src="assets/sections/about.svg" width="100%" alt="Hi, I'm Diya. I'm a software engineering student who builds retrieval-grounded GenAI assistants, event-driven backends and full-stack products. I like taking an idea from its first problem statement to a working, tested and well-documented system. Previously: Software Engineering Intern @ ThoughtIn &amp; Amazon. Focus areas: Applied AI &amp; agents (RAG, LLM provider routing, agent environments); Backend &amp; event systems (Idempotent webhooks, Redis Streams, LISTEN/NOTIFY); Full-stack products (React and Next.js apps on FastAPI, Express or Django APIs); Vision &amp; data pipelines (YOLOv8 + ByteTrack, ingestion and normalisation).">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/sections/about.svg">
+    <img src="assets/sections/about.svg" width="100%" alt="Hi, I'm Diya. I'm a software engineering student who builds retrieval-grounded GenAI assistants, event-driven backends and full-stack products. I like taking an idea from its first problem statement to a working, tested and well-documented system. Previously: Software Engineering Intern @ ThoughtIn &amp; Amazon. Focus areas: Applied AI &amp; agents (RAG, LLM provider routing, agent environments); Backend &amp; event systems (Idempotent webhooks, Redis Streams, LISTEN/NOTIFY); Full-stack products (React and Next.js apps on FastAPI, Express or Django APIs); Vision &amp; data pipelines (YOLOv8 + ByteTrack, ingestion and normalisation).">
+  </picture>
 </p>
 
 <p align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/dividers/crescent-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/dividers/crescent-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/dividers/crescent-dark.svg">
   <img src="assets/dividers/crescent-dark.svg" width="100%" alt="A crescent moon divider">
 </picture>
 </p>
 <a id="projects"></a>
 <h2 align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/headings/projects-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/headings/projects-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/headings/projects-dark.svg">
   <img src="assets/headings/projects-dark.svg" width="100%" alt="02 · FEATURED PROJECTS: The Celestial Project Gallery">
 </picture>
 </h2>
 <p align="center"><sub>Seven systems, each drawn as its real architecture. Every card links to its repository.</sub></p>
 
 <p align="center">
-  <a href="https://github.com/diyaitis/lenny-growth-assistant"><img src="assets/projects/lenny.svg" width="100%" alt="Lenny Growth Assistant (Take-home · Forward Deployed Engineer). A RAG-grounded chat assistant over Lenny's Podcast transcripts. It answers with citations to the episode and guest, turns answers into Ship 30-style essays and renders Markdown/HTML artifacts in a sandboxed in-app viewer."></a>
+  <a href="https://github.com/diyaitis/lenny-growth-assistant"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/projects/lenny.svg"><img src="assets/projects/lenny.svg" width="100%" alt="Lenny Growth Assistant (Take-home · Forward Deployed Engineer). A RAG-grounded chat assistant over Lenny's Podcast transcripts. It answers with citations to the episode and guest, turns answers into Ship 30-style essays and renders Markdown/HTML artifacts in a sandboxed in-app viewer."></picture></a>
   <br>
   <a href="https://github.com/diyaitis/lenny-growth-assistant"><b>Repository</b></a> &nbsp;·&nbsp; <a href="https://github.com/diyaitis/lenny-growth-assistant/blob/main/architecture.md">Architecture notes</a>
   <br><sub>Independent project; not affiliated with Lenny's Podcast.</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/diyaitis/purplle-store-intelligence"><img src="assets/projects/purplle.svg" width="100%" alt="Purplle Store Intelligence (Purplle Tech Challenge 2026). Turns multi-camera store footage and POS data into footfall, conversion funnels, zone heatmaps and anomaly alerts, streamed live to a React dashboard."></a>
+  <a href="https://github.com/diyaitis/purplle-store-intelligence"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/projects/purplle.svg"><img src="assets/projects/purplle.svg" width="100%" alt="Purplle Store Intelligence (Purplle Tech Challenge 2026). Turns multi-camera store footage and POS data into footfall, conversion funnels, zone heatmaps and anomaly alerts, streamed live to a React dashboard."></picture></a>
   <br>
   <a href="https://github.com/diyaitis/purplle-store-intelligence"><b>Repository</b></a> &nbsp;·&nbsp; <a href="https://purplle-store-intelligence-dashboard.vercel.app">Live demo</a> &nbsp;·&nbsp; <a href="https://github.com/diyaitis/purplle-store-intelligence/blob/main/DESIGN.md">Architecture notes</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/diyaitis/eve-diagnostics-booking"><img src="assets/projects/eve.svg" width="100%" alt="EVE Diagnostics Booking (Internship assignment · EVE Healthcare). A diagnostic-test booking API with JWT auth, a simulated payment provider, an HMAC-signed idempotent payment webhook, Redis caching and Celery background jobs."></a>
+  <a href="https://github.com/diyaitis/eve-diagnostics-booking"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/projects/eve.svg"><img src="assets/projects/eve.svg" width="100%" alt="EVE Diagnostics Booking (Internship assignment · EVE Healthcare). A diagnostic-test booking API with JWT auth, a simulated payment provider, an HMAC-signed idempotent payment webhook, Redis caching and Celery background jobs."></picture></a>
   <br>
   <a href="https://github.com/diyaitis/eve-diagnostics-booking"><b>Repository</b></a> &nbsp;·&nbsp; <a href="https://github.com/diyaitis/eve-diagnostics-booking#how-the-webhook-stays-idempotent">Architecture notes</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/diyaitis/realtime-orders"><img src="assets/projects/orders.svg" width="100%" alt="Real-Time Orders (Assignment). Clients get live order updates the moment the orders table changes. PostgreSQL triggers publish through LISTEN/NOTIFY to a Node.js service that broadcasts over WebSockets, with no HTTP polling."></a>
+  <a href="https://github.com/diyaitis/realtime-orders"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/projects/orders.svg"><img src="assets/projects/orders.svg" width="100%" alt="Real-Time Orders (Assignment). Clients get live order updates the moment the orders table changes. PostgreSQL triggers publish through LISTEN/NOTIFY to a Node.js service that broadcasts over WebSockets, with no HTTP polling."></picture></a>
   <br>
   <a href="https://github.com/diyaitis/realtime-orders"><b>Repository</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/diyaitis/mini-design-canvas"><img src="assets/projects/canvas.svg" width="100%" alt="Mini Design Canvas (Assignment). A small design editor: add rectangles, circles and text; select, drag, resize, rotate, recolour and reorder them; undo/redo; save and reload canvases through a MongoDB-backed REST API."></a>
+  <a href="https://github.com/diyaitis/mini-design-canvas"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/projects/canvas.svg"><img src="assets/projects/canvas.svg" width="100%" alt="Mini Design Canvas (Assignment). A small design editor: add rectangles, circles and text; select, drag, resize, rotate, recolour and reorder them; undo/redo; save and reload canvases through a MongoDB-backed REST API."></picture></a>
   <br>
   <a href="https://github.com/diyaitis/mini-design-canvas"><b>Repository</b></a> &nbsp;·&nbsp; <a href="https://frontend-one-lilac-59.vercel.app">Live demo</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/diyaitis/carbonflow-esg-platform"><img src="assets/projects/carbonflow.svg" width="100%" alt="Carbonflow ESG Platform (Assignment · prototype). A prototype that ingests emissions data from SAP fuel and utility-electricity CSVs plus a simulated corporate-travel API, normalises each row to kgCO2e with a Scope 1/2/3 classification and queues it for analyst review."></a>
+  <a href="https://github.com/diyaitis/carbonflow-esg-platform"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/projects/carbonflow.svg"><img src="assets/projects/carbonflow.svg" width="100%" alt="Carbonflow ESG Platform (Assignment · prototype). A prototype that ingests emissions data from SAP fuel and utility-electricity CSVs plus a simulated corporate-travel API, normalises each row to kgCO2e with a Scope 1/2/3 classification and queues it for analyst review."></picture></a>
   <br>
   <a href="https://github.com/diyaitis/carbonflow-esg-platform"><b>Repository</b></a> &nbsp;·&nbsp; <a href="https://github.com/diyaitis/carbonflow-esg-platform/blob/main/MODEL.md">Architecture notes</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/diyaitis/Openenv-hackathon"><img src="assets/projects/openenv.svg" width="100%" alt="Resume Screening OpenEnv (Hackathon submission). An OpenEnv-style environment where an agent observes a resume and a job description and acts by shortlisting or rejecting, scored by a deterministic grader."></a>
+  <a href="https://github.com/diyaitis/Openenv-hackathon"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/projects/openenv.svg"><img src="assets/projects/openenv.svg" width="100%" alt="Resume Screening OpenEnv (Hackathon submission). An OpenEnv-style environment where an agent observes a resume and a job description and acts by shortlisting or rejecting, scored by a deterministic grader."></picture></a>
   <br>
   <a href="https://github.com/diyaitis/Openenv-hackathon"><b>Repository</b></a> &nbsp;·&nbsp; <a href="https://harsh494-resume-openenv.hf.space">Live demo (Hugging Face Space)</a>
 </p>
 
 <p align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/dividers/constellation-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/dividers/constellation-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/dividers/constellation-dark.svg">
   <img src="assets/dividers/constellation-dark.svg" width="100%" alt="A constellation divider">
 </picture>
 </p>
 <a id="lab"></a>
 <h2 align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/headings/lab-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/headings/lab-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/headings/lab-dark.svg">
   <img src="assets/headings/lab-dark.svg" width="100%" alt="03 · ENGINEERING LAB: Smaller Orbits, Real Code">
 </picture>
 </h2>
 <p align="center"><sub>Smaller builds: assignments, components and learning labs.</sub></p>
 
 <p align="center">
-  <a href="https://github.com/diyaitis/finance-dashboard-backend"><img src="assets/lab/finance.svg" width="49%" alt="Finance Dashboard API (Backend assignment). Financial records API with role-based access (viewer, analyst, admin), filtering and aggregated summaries."></a>
-  <a href="https://github.com/diyaitis/taskflow---Diya"><img src="assets/lab/taskflow.svg" width="49%" alt="TaskFlow (Full-stack take-home). Projects and tasks moving through todo, in progress and done, with JWT auth."></a>
+  <a href="https://github.com/diyaitis/finance-dashboard-backend"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/lab/finance.svg"><img src="assets/lab/finance.svg" width="49%" alt="Finance Dashboard API (Backend assignment). Financial records API with role-based access (viewer, analyst, admin), filtering and aggregated summaries."></picture></a>
+  <a href="https://github.com/diyaitis/taskflow---Diya"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/lab/taskflow.svg"><img src="assets/lab/taskflow.svg" width="49%" alt="TaskFlow (Full-stack take-home). Projects and tasks moving through todo, in progress and done, with JWT auth."></picture></a>
 </p>
 <p align="center">
-  <a href="https://github.com/diyaitis/book-manager"><img src="assets/lab/books.svg" width="49%" alt="Personal Book Manager (MERN assignment). Reading tracker: want to read, reading, completed, with filters and stats."></a>
-  <a href="https://github.com/diyaitis/Calendar-component"><img src="assets/lab/calendar.svg" width="49%" alt="Wall Calendar Component (UI component). Printed-calendar aesthetic with date-range selection, holidays and notes saved to localStorage."></a>
+  <a href="https://github.com/diyaitis/book-manager"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/lab/books.svg"><img src="assets/lab/books.svg" width="49%" alt="Personal Book Manager (MERN assignment). Reading tracker: want to read, reading, completed, with filters and stats."></picture></a>
+  <a href="https://github.com/diyaitis/Calendar-component"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/lab/calendar.svg"><img src="assets/lab/calendar.svg" width="49%" alt="Wall Calendar Component (UI component). Printed-calendar aesthetic with date-range selection, holidays and notes saved to localStorage."></picture></a>
 </p>
 <p align="center">
-  <a href="https://github.com/diyaitis/solari-cookbook/tree/main/examples/price-watcher-ts"><img src="assets/lab/solari.svg" width="49%" alt="Solari Price Watcher (Contribution to a fork). Price and restock watcher on a cloud browser, run every 15 minutes by GitHub Actions; alerts only on change."></a>
-  <a href="https://github.com/diyaitis/deepfake-pipeline"><img src="assets/lab/deepfake.svg" width="49%" alt="Deepfake Data Pipeline (Data pipeline). Collects deepfake media metadata from YouTube, Reddit and X, then cleans and labels it with rules."></a>
+  <a href="https://github.com/diyaitis/solari-cookbook/tree/main/examples/price-watcher-ts"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/lab/solari.svg"><img src="assets/lab/solari.svg" width="49%" alt="Solari Price Watcher (Contribution to a fork). Price and restock watcher on a cloud browser, run every 15 minutes by GitHub Actions; alerts only on change."></picture></a>
+  <a href="https://github.com/diyaitis/deepfake-pipeline"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/lab/deepfake.svg"><img src="assets/lab/deepfake.svg" width="49%" alt="Deepfake Data Pipeline (Data pipeline). Collects deepfake media metadata from YouTube, Reddit and X, then cleans and labels it with rules."></picture></a>
 </p>
 <p align="center">
-  <a href="https://github.com/diyaitis/Leadflow--Full-stack-assignment"><img src="assets/lab/leadflow.svg" width="49%" alt="LeadFlow (Full-stack assignment). Single-screen CRM for leads, discussion timelines and overdue follow-up reminders."></a>
-  <a href="https://github.com/diyaitis/concurrency-multithreading-java"><img src="assets/lab/java.svg" width="49%" alt="Java Concurrency Lab (Learning lab). Runnable demos from threads to CompletableFuture, with deadlock avoidance and dining philosophers."></a>
+  <a href="https://github.com/diyaitis/Leadflow--Full-stack-assignment"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/lab/leadflow.svg"><img src="assets/lab/leadflow.svg" width="49%" alt="LeadFlow (Full-stack assignment). Single-screen CRM for leads, discussion timelines and overdue follow-up reminders."></picture></a>
+  <a href="https://github.com/diyaitis/concurrency-multithreading-java"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/static/lab/java.svg"><img src="assets/lab/java.svg" width="49%" alt="Java Concurrency Lab (Learning lab). Runnable demos from threads to CompletableFuture, with deadlock avoidance and dining philosophers."></picture></a>
 </p>
 
 <p align="center">
-  <img src="assets/sections/constellation.svg" width="100%" alt="Portfolio constellation: every public project as a star in four domains (Applied AI, Backend systems, Full-stack applications, Data and computer vision). The projects are independent; lines only show grouping.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/sections/constellation.svg">
+    <img src="assets/sections/constellation.svg" width="100%" alt="Portfolio constellation: every public project as a star in four domains (Applied AI, Backend systems, Full-stack applications, Data and computer vision). The projects are independent; lines only show grouping.">
+  </picture>
 </p>
 
 <p align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/dividers/shooting-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/dividers/shooting-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/dividers/shooting-dark.svg">
   <img src="assets/dividers/shooting-dark.svg" width="100%" alt="A shooting star divider">
 </picture>
 </p>
 <a id="technology"></a>
 <h2 align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/headings/technology-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/headings/technology-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/headings/technology-dark.svg">
   <img src="assets/headings/technology-dark.svg" width="100%" alt="04 · TECHNOLOGY: The Skill Atlas">
 </picture>
 </h2>
 <p align="center">
-  <img src="assets/sections/skill-atlas.svg" width="100%" alt="Skill atlas. Languages: Python, TypeScript, JavaScript, Go, Java, SQL. AI &amp; intelligent systems: RAG, pgvector, Ollama, LLM routing, YOLOv8, ByteTrack, Agent envs. Frontend: React, Next.js, Vite, Tailwind, React Konva, Framer Motion. Backend: FastAPI, Django REST, Express, Node.js, Celery, Spring Boot. Data &amp; infrastructure: PostgreSQL, MongoDB, Redis, SQLite, Docker, WebSockets, GitHub Actions. Spring Boot is listed from the GitHub bio; every other technology appears in public repositories.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/sections/skill-atlas.svg">
+    <img src="assets/sections/skill-atlas.svg" width="100%" alt="Skill atlas. Languages: Python, TypeScript, JavaScript, Go, Java, SQL. AI &amp; intelligent systems: RAG, pgvector, Ollama, LLM routing, YOLOv8, ByteTrack, Agent envs. Frontend: React, Next.js, Vite, Tailwind, React Konva, Framer Motion. Backend: FastAPI, Django REST, Express, Node.js, Celery, Spring Boot. Data &amp; infrastructure: PostgreSQL, MongoDB, Redis, SQLite, Docker, WebSockets, GitHub Actions. Spring Boot is listed from the GitHub bio; every other technology appears in public repositories.">
+  </picture>
 </p>
 
 <p align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/dividers/pixel-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/dividers/pixel-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/dividers/pixel-dark.svg">
   <img src="assets/dividers/pixel-dark.svg" width="100%" alt="A pixel-art divider">
 </picture>
 </p>
 <p align="center">
-  <img src="assets/sections/coding-studio.svg" width="100%" alt="Pixel-art celestial coding studio: a moonlit window, a telescope, a bookshelf, fairy lights and a desk where pixel Lumi sits beside a monitor full of code.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/sections/coding-studio.svg">
+    <img src="assets/sections/coding-studio.svg" width="100%" alt="Pixel-art celestial coding studio: a moonlit window, a telescope, a bookshelf, fairy lights and a desk where pixel Lumi sits beside a monitor full of code.">
+  </picture>
 </p>
 
 <p align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/dividers/orbit-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/dividers/orbit-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/dividers/orbit-dark.svg">
   <img src="assets/dividers/orbit-dark.svg" width="100%" alt="An orbit divider">
 </picture>
 </p>
 <a id="activity"></a>
 <h2 align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/headings/activity-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/headings/activity-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/headings/activity-dark.svg">
   <img src="assets/headings/activity-dark.svg" width="100%" alt="05 · ACTIVITY: The Observatory">
 </picture>
 </h2>
 <p align="center">
-  <img src="assets/generated/observatory.svg" width="100%" alt="Public GitHub telemetry, refreshed daily by GitHub Actions: public repositories, public contributions and active days in the last 12 months, longest streak, languages by source bytes and contributions by weekday. Private work is not shown.">
-  <img src="assets/generated/mascot-status.svg" width="100%" alt="Lumi's status, chosen from the latest public GitHub activity and refreshed daily.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/generated/observatory.svg">
+    <img src="assets/generated/observatory.svg" width="100%" alt="Public GitHub telemetry, refreshed daily by GitHub Actions: public repositories, public contributions and active days in the last 12 months, longest streak, languages by source bytes and contributions by weekday. Private work is not shown.">
+  </picture>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/generated/mascot-status.svg">
+    <img src="assets/generated/mascot-status.svg" width="100%" alt="Lumi's status, chosen from the latest public GitHub activity and refreshed daily.">
+  </picture>
 </p>
 
 <a id="garden"></a>
 <h2 align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/headings/garden-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/headings/garden-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/headings/garden-dark.svg">
   <img src="assets/headings/garden-dark.svg" width="100%" alt="05 · CONTRIBUTIONS: The Starlight Garden">
 </picture>
 </h2>
 <p align="center">
-  <img src="assets/generated/garden.svg" width="100%" alt="The Starlight Garden: one flower per day of the public contribution calendar, bigger blooms on busier days, with Lumi watering the newest week.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/generated/garden.svg">
+    <img src="assets/generated/garden.svg" width="100%" alt="The Starlight Garden: one flower per day of the public contribution calendar, bigger blooms on busier days, with Lumi watering the newest week.">
+  </picture>
 </p>
 <p align="center">
   <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/snake-resting.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diyaitis/diyaitis/output/github-snake-dark.svg">
     <img src="https://raw.githubusercontent.com/diyaitis/diyaitis/output/github-snake.svg" width="100%" alt="A blush snake eating the public contribution grid.">
   </picture>
@@ -199,14 +245,18 @@
 
 <p align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/dividers/terminal-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/dividers/terminal-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/dividers/terminal-dark.svg">
   <img src="assets/dividers/terminal-dark.svg" width="100%" alt="A terminal-style divider reading: cd ./next-orbit">
 </picture>
 </p>
 <a id="connect"></a>
 <h2 align="center">
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/static/headings/connect-light.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/headings/connect-light.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/static/headings/connect-dark.svg">
   <img src="assets/headings/connect-dark.svg" width="100%" alt="06 · CONNECT: Send a Signal">
 </picture>
 </h2>

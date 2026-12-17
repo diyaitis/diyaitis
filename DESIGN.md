@@ -50,7 +50,9 @@ Animation uses CSS keyframes, plus SMIL only for motion along paths. Every file 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important } .rm-hide { display: none !important } .rm-show { display: inline !important } }
 ```
 
-CSS cannot pause SMIL, so every SMIL element sits inside an `.rm-hide` group, and the validator enforces this. Where a moving element carries meaning, an `.rm-show` stand-in shows its resting state. The README also serves the hero and footer through `<picture><source media="(prefers-reduced-motion: reduce)">` with static variants (`*-static.svg`), which have animations removed outright.
+CSS cannot pause SMIL, so every SMIL element sits inside an `.rm-hide` group, and the validator enforces this. Where a moving element carries meaning, an `.rm-show` stand-in shows its resting state.
+
+Browsers don't reliably pass the visitor's motion preference into an SVG loaded as an `<img>`; Playwright and DevTools emulation never reach it. So the README doesn't rely on the internal rule alone. Every animated image has a **static twin** in `assets/static/`: the same file with animation forced off, exactly as reduced motion shows it. Each image is served through `<picture><source media="(prefers-reduced-motion: reduce)">`, and the page evaluates that query itself. The external contribution snake has no static form, so reduced-motion visitors see a short note instead. `tests/assets.test.mjs` fails if any animated README image lacks a reduced-motion source.
 
 ## Light and dark
 

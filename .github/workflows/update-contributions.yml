@@ -1,0 +1,44 @@
+# Contribution snake for the Starlight Garden section, published to the `output` branch.
+# Uses only the workflow token, so it can see public contributions only.
+name: update-contributions
+
+on:
+  schedule:
+    - cron: "41 */12 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-contributions.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-contributions
+  cancel-in-progress: false
+
+jobs:
+  snake:
+    if: github.repository == 'diyaitis/diyaitis'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the rendered SVGs to the `output` branch
+    steps:
+      - name: Render the snake in the profile palette
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg?color_snake=#C585B5&color_dots=#F4DAF3,#E4C8F4,#CFB0F5,#B794F6,#8B6BBC
+            dist/github-snake-dark.svg?color_snake=#F4A6D7&color_dots=#2D1A42,#5E4381,#8466B3,#B794F6,#F4A6D7
+
+      - name: Publish to the output branch
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

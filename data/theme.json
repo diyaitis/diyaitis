@@ -1,0 +1,69 @@
+{
+  "name": "DIYA — The Celestial Engineering Studio",
+  "codename": "Lunar Atelier",
+  "palette": {
+    "midnight": "#130D24",
+    "cosmic": "#38204F",
+    "lavender": "#B794F6",
+    "blush": "#F4A6D7",
+    "pearl": "#FCE4F3"
+  },
+  "paletteRoles": {
+    "midnight": "Primary background",
+    "cosmic": "Panels, depth and secondary surfaces",
+    "lavender": "Primary accent, technology and navigation",
+    "blush": "Secondary accent, highlights and animation",
+    "pearl": "Primary text and illuminated details"
+  },
+  "derivedColourRule": "Every other colour is a blend of the five palette colours (a linear interpolation between two of them, or a blend of such interpolations), optionally at reduced opacity. No other hues are allowed; scripts/validate-assets.mjs enforces this by measuring each colour's distance to the palette's colour hull.",
+  "typography": {
+    "display": {
+      "family": "Cormorant Garamond",
+      "use": "Hero name, section titles, project titles",
+      "files": [
+        "CormorantGaramond-600.ttf",
+        "CormorantGaramond-700.ttf",
+        "CormorantGaramond-500Italic.ttf",
+        "CormorantGaramond-600Italic.ttf"
+      ]
+    },
+    "sans": {
+      "family": "Manrope",
+      "use": "Descriptions and body copy",
+      "files": [
+        "Manrope-500.ttf",
+        "Manrope-600.ttf",
+        "Manrope-700.ttf"
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "use": "Architecture labels, stack chips, telemetry",
+      "files": [
+        "JetBrainsMono-500.ttf",
+        "JetBrainsMono-700.ttf"
+      ]
+    },
+    "rendering": "All text inside SVG assets is converted to outlines at build time (scripts/lib/type.mjs), because GitHub shows README images through <img> and cannot load web fonts. Every asset carries its text in <title>/<desc> and in the README alt text."
+  },
+  "radii": {
+    "card": 28,
+    "panel": 20,
+    "chip": 12,
+    "pill": 22
+  },
+  "canvas": {
+    "fullWidth": 1200,
+    "minBodyText": 17,
+    "minLabelText": 15
+  },
+  "motion": {
+    "blink": "4–8 s",
+    "breathing": "3–5 s",
+    "orbits": "15–40 s",
+    "ambientParticles": "8–20 s",
+    "dataFlow": "4–8 s",
+    "shootingStars": "12–30 s",
+    "reducedMotion": "Every asset honours prefers-reduced-motion: CSS animations stop and SMIL-driven movers are hidden, leaving a complete static frame."
+  }
+}

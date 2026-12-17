@@ -1,0 +1,559 @@
+{
+  "_audit": "Verified on 2026-12-17 against each repository's README, source and commit history. Numbers are only shown when the repository documents them; where README and code disagreed (Purplle's POS matching window), the card states the mechanism without the number. Demo links were checked with an HTTP request on the audit date.",
+  "flagships": [
+    {
+      "id": "lenny",
+      "repo": "lenny-growth-assistant",
+      "name": "Lenny Growth Assistant",
+      "kind": "Take-home · Forward Deployed Engineer",
+      "category": "Applied AI · RAG",
+      "cluster": "ai",
+      "description": "A RAG-grounded chat assistant over Lenny's Podcast transcripts. It answers with citations to the episode and guest, turns answers into Ship 30-style essays and renders Markdown/HTML artifacts in a sandboxed in-app viewer.",
+      "stack": [
+        "React",
+        "Vite",
+        "TypeScript",
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "Ollama",
+        "Anthropic / OpenAI",
+        "Docker"
+      ],
+      "insight": "Rule-based skill routing plus a provider layer with fallback: a failed primary LLM falls through to a working one mid-request.",
+      "facts": [
+        "10 transcripts",
+        "1,129 embedded chunks",
+        "HNSW cosine search"
+      ],
+      "factsSource": "README.md ('all 10 transcripts ingested (1,129 real-embedded chunks), real HNSW similarity search') and agent-transcripts/session-log.md",
+      "disclaimer": "Independent project; not affiliated with Lenny's Podcast.",
+      "links": {
+        "docs": "https://github.com/diyaitis/lenny-growth-assistant/blob/main/architecture.md"
+      },
+      "evidence": [
+        "backend/app/agent/router.py",
+        "backend/app/services/retriever.py",
+        "backend/app/llm/factory.py",
+        "backend/app/db/bootstrap.py",
+        "frontend/package.json"
+      ]
+    },
+    {
+      "id": "purplle",
+      "repo": "purplle-store-intelligence",
+      "name": "Purplle Store Intelligence",
+      "kind": "Purplle Tech Challenge 2026",
+      "category": "Computer vision · Event streaming",
+      "cluster": "data",
+      "description": "Turns multi-camera store footage and POS data into footfall, conversion funnels, zone heatmaps and anomaly alerts, streamed live to a React dashboard.",
+      "stack": [
+        "YOLOv8",
+        "ByteTrack",
+        "Redis Streams",
+        "PostgreSQL",
+        "FastAPI",
+        "React",
+        "WebSockets",
+        "Docker"
+      ],
+      "insight": "Redis Streams decouple GPU inference from database writes; a consumer aggregates zone events into sessions and matches billing-zone exits to POS transactions.",
+      "facts": [
+        "5 camera zones",
+        "6-service Docker Compose",
+        "live dashboard"
+      ],
+      "factsSource": "config/cameras.yaml (CAM_1..CAM_5), docker-compose.yml, README live demo link",
+      "links": {
+        "demo": "https://purplle-store-intelligence-dashboard.vercel.app",
+        "docs": "https://github.com/diyaitis/purplle-store-intelligence/blob/main/DESIGN.md"
+      },
+      "evidence": [
+        "pipeline/detector.py",
+        "pipeline/tracker.py",
+        "pipeline/zone_classifier.py",
+        "events/consumer.py",
+        "api/websocket.py",
+        "dashboard/package.json"
+      ]
+    },
+    {
+      "id": "eve",
+      "repo": "eve-diagnostics-booking",
+      "name": "EVE Diagnostics Booking",
+      "kind": "Internship assignment · EVE Healthcare",
+      "category": "Backend systems",
+      "cluster": "backend",
+      "description": "A diagnostic-test booking API with JWT auth, a simulated payment provider, an HMAC-signed idempotent payment webhook, Redis caching and Celery background jobs.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy 2",
+        "PostgreSQL",
+        "Redis",
+        "Celery",
+        "JWT",
+        "pytest",
+        "Docker"
+      ],
+      "insight": "The webhook's event row (unique event_id) is inserted in the same transaction as the state change, so duplicate or simultaneous deliveries are reported as duplicates and never applied twice.",
+      "facts": [
+        "PENDING → CONFIRMED",
+        "8 duplicate webhooks → 1 applied",
+        "HMAC-SHA256"
+      ],
+      "factsSource": "README.md 'How the webhook stays idempotent'; tests/test_concurrency.py (THREADS = 8)",
+      "links": {
+        "docs": "https://github.com/diyaitis/eve-diagnostics-booking#how-the-webhook-stays-idempotent"
+      },
+      "evidence": [
+        "app/services/bookings.py",
+        "app/services/retry.py",
+        "app/worker.py",
+        "app/cache.py",
+        "tests/test_concurrency.py"
+      ]
+    },
+    {
+      "id": "orders",
+      "repo": "realtime-orders",
+      "name": "Real-Time Orders",
+      "kind": "Assignment",
+      "category": "Event-driven backend · CDC",
+      "cluster": "backend",
+      "description": "Clients get live order updates the moment the orders table changes. PostgreSQL triggers publish through LISTEN/NOTIFY to a Node.js service that broadcasts over WebSockets, with no HTTP polling.",
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "LISTEN/NOTIFY",
+        "WebSockets (ws)",
+        "Docker"
+      ],
+      "insight": "NOTIFY is transactional, so a notification is delivered only when the write commits and clients never see a change that later rolls back.",
+      "facts": [
+        "pending → shipped → delivered",
+        "INSERT · UPDATE · DELETE",
+        "no polling"
+      ],
+      "factsSource": "db/init.sql (CHECK status IN pending/shipped/delivered, AFTER trigger with pg_notify), src/db/listener.ts, src/ws/server.ts",
+      "links": {},
+      "evidence": [
+        "db/init.sql",
+        "src/db/listener.ts",
+        "src/ws/server.ts"
+      ]
+    },
+    {
+      "id": "canvas",
+      "repo": "mini-design-canvas",
+      "name": "Mini Design Canvas",
+      "kind": "Assignment",
+      "category": "Full-stack · Creative tooling",
+      "cluster": "fullstack",
+      "description": "A small design editor: add rectangles, circles and text; select, drag, resize, rotate, recolour and reorder them; undo/redo; save and reload canvases through a MongoDB-backed REST API.",
+      "stack": [
+        "Next.js",
+        "React",
+        "React Konva",
+        "Express",
+        "MongoDB",
+        "Mongoose",
+        "Vercel"
+      ],
+      "insight": "One flexible element schema serves all three shape types, and client-generated UUIDs give Konva stable keys before the first save.",
+      "facts": [
+        "live on Vercel",
+        "Playwright E2E against production",
+        "optional auth"
+      ],
+      "factsSource": "README.md 'Live demo' and 'End-to-end browser verification' sections",
+      "links": {
+        "demo": "https://frontend-one-lilac-59.vercel.app"
+      },
+      "evidence": [
+        "frontend/components/CanvasStage.jsx",
+        "frontend/components/Toolbar.jsx",
+        "frontend/lib/elements.js",
+        "backend/package.json"
+      ]
+    },
+    {
+      "id": "carbonflow",
+      "repo": "carbonflow-esg-platform",
+      "name": "Carbonflow ESG Platform",
+      "kind": "Assignment · prototype",
+      "category": "Data ingestion · Review workflow",
+      "cluster": "data",
+      "description": "A prototype that ingests emissions data from SAP fuel and utility-electricity CSVs plus a simulated corporate-travel API, normalises each row to kgCO2e with a Scope 1/2/3 classification and queues it for analyst review.",
+      "stack": [
+        "Django REST",
+        "React",
+        "Vite",
+        "PostgreSQL",
+        "SQLite",
+        "Docker"
+      ],
+      "insight": "Each normalised row links back to its ingestion source and original properties, carries suspicious-row flags, and enters review as pending, with reviewer fields and an audit-log model.",
+      "facts": [
+        "2 real CSV parsers",
+        "travel API simulated",
+        "rows enter review as pending"
+      ],
+      "factsSource": "backend/ingestion parsers for SAP and utility CSVs; README.md ('Travel ingestion is simulated via a mocked travel API fetch'); models.py ROW_STATUS default 'pending'. Note: the committed approve/reject actions sit on EmissionFactorViewSet, so the row review buttons are not wired end-to-end; the card does not claim a working approval flow.",
+      "links": {
+        "docs": "https://github.com/diyaitis/carbonflow-esg-platform/blob/main/MODEL.md"
+      },
+      "evidence": [
+        "MODEL.md",
+        "DECISIONS.md",
+        "samples/sap-fuel-sample.csv",
+        "samples/utility-electricity-sample.csv"
+      ]
+    },
+    {
+      "id": "openenv",
+      "repo": "Openenv-hackathon",
+      "name": "Resume Screening OpenEnv",
+      "kind": "Hackathon submission",
+      "category": "Agent environment · simulated",
+      "cluster": "ai",
+      "description": "An OpenEnv-style environment where an agent observes a resume and a job description and acts by shortlisting or rejecting, scored by a deterministic grader.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "Hugging Face Spaces"
+      ],
+      "insight": "reset/step API with a deterministic grader (1.0 for the expected decision, 0.0 otherwise) and a ±1 reward across easy, medium and hard tasks: a simulated environment for evaluating agents, not a hiring system.",
+      "facts": [
+        "actions: shortlist | reject",
+        "3 tasks",
+        "deterministic grader"
+      ],
+      "factsSource": "openenv.yaml, env.py, grader.py, tasks.py",
+      "links": {
+        "demo": "https://harsh494-resume-openenv.hf.space"
+      },
+      "evidence": [
+        "openenv.yaml",
+        "env.py",
+        "grader.py",
+        "server/app.py"
+      ],
+      "demoNote": "Hugging Face Space hosted on the harsh494 account (pyproject.toml lists Harsh Kaushik as author); all 18 repository commits are Diya's."
+    }
+  ],
+  "lab": [
+    {
+      "id": "finance",
+      "repo": "finance-dashboard-backend",
+      "name": "Finance Dashboard API",
+      "kind": "Backend assignment",
+      "description": "Financial records API with role-based access (viewer, analyst, admin), filtering and aggregated summaries.",
+      "stack": [
+        "TypeScript",
+        "Express",
+        "SQLite",
+        "JWT",
+        "Zod"
+      ],
+      "icon": "chart",
+      "cluster": "backend"
+    },
+    {
+      "id": "taskflow",
+      "repo": "taskflow---Diya",
+      "name": "TaskFlow",
+      "kind": "Full-stack take-home",
+      "description": "Projects and tasks moving through todo, in progress and done, with JWT auth.",
+      "stack": [
+        "Go",
+        "PostgreSQL",
+        "React",
+        "JWT",
+        "Docker"
+      ],
+      "icon": "kanban",
+      "cluster": "fullstack"
+    },
+    {
+      "id": "books",
+      "repo": "book-manager",
+      "name": "Personal Book Manager",
+      "kind": "MERN assignment",
+      "description": "Reading tracker: want to read, reading, completed, with filters and stats.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "MongoDB",
+        "Tailwind",
+        "Framer Motion"
+      ],
+      "icon": "book",
+      "links": {
+        "demo": "https://book-manager-green.vercel.app"
+      },
+      "cluster": "fullstack"
+    },
+    {
+      "id": "calendar",
+      "repo": "Calendar-component",
+      "name": "Wall Calendar Component",
+      "kind": "UI component",
+      "description": "Printed-calendar aesthetic with date-range selection, holidays and notes saved to localStorage.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "CSS"
+      ],
+      "icon": "calendar",
+      "cluster": "fullstack"
+    },
+    {
+      "id": "solari",
+      "repo": "solari-cookbook",
+      "name": "Solari Price Watcher",
+      "kind": "Contribution to a fork",
+      "description": "Price and restock watcher on a cloud browser, run every 15 minutes by GitHub Actions; alerts only on change.",
+      "stack": [
+        "TypeScript",
+        "Solari SDK",
+        "GitHub Actions",
+        "Webhooks"
+      ],
+      "icon": "tag",
+      "path": "tree/main/examples/price-watcher-ts",
+      "note": "The fork's other examples are by the upstream authors; the price-watcher example and its workflow are Diya's.",
+      "cluster": "backend"
+    },
+    {
+      "id": "deepfake",
+      "repo": "deepfake-pipeline",
+      "name": "Deepfake Data Pipeline",
+      "kind": "Data pipeline",
+      "description": "Collects deepfake media metadata from YouTube, Reddit and X, then cleans and labels it with rules.",
+      "stack": [
+        "Python",
+        "yt-dlp",
+        "snscrape",
+        "pandas"
+      ],
+      "icon": "pipeline",
+      "cluster": "data"
+    },
+    {
+      "id": "leadflow",
+      "repo": "Leadflow--Full-stack-assignment",
+      "name": "LeadFlow",
+      "kind": "Full-stack assignment",
+      "description": "Single-screen CRM for leads, discussion timelines and overdue follow-up reminders.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Express",
+        "SQLite",
+        "React Query"
+      ],
+      "icon": "leads",
+      "cluster": "fullstack"
+    },
+    {
+      "id": "java",
+      "repo": "concurrency-multithreading-java",
+      "name": "Java Concurrency Lab",
+      "kind": "Learning lab",
+      "description": "Runnable demos from threads to CompletableFuture, with deadlock avoidance and dining philosophers.",
+      "stack": [
+        "Java 17",
+        "Maven",
+        "Executors",
+        "Locks"
+      ],
+      "icon": "threads",
+      "cluster": "backend"
+    }
+  ],
+  "skills": {
+    "_policy": "A technology appears only if a public repository's code, manifest or README shows it in use. The single exception is Spring Boot, which comes from the GitHub bio and was kept at the owner's request on 2026-12-17.",
+    "clusters": [
+      {
+        "id": "lang",
+        "title": "Languages",
+        "items": [
+          {
+            "name": "Python",
+            "evidence": "lenny-growth-assistant, purplle-store-intelligence, eve-diagnostics-booking"
+          },
+          {
+            "name": "TypeScript",
+            "evidence": "realtime-orders, book-manager, finance-dashboard-backend"
+          },
+          {
+            "name": "JavaScript",
+            "evidence": "mini-design-canvas, carbonflow-esg-platform (frontend)"
+          },
+          {
+            "name": "Go",
+            "evidence": "taskflow---Diya (backend, net/http)"
+          },
+          {
+            "name": "Java",
+            "evidence": "concurrency-multithreading-java (Java 17, Maven)"
+          },
+          {
+            "name": "SQL",
+            "evidence": "realtime-orders/db/init.sql, purplle-store-intelligence/scripts/setup_db.sql"
+          }
+        ]
+      },
+      {
+        "id": "ai",
+        "title": "AI & intelligent systems",
+        "items": [
+          {
+            "name": "RAG",
+            "evidence": "lenny-growth-assistant"
+          },
+          {
+            "name": "pgvector",
+            "evidence": "lenny-growth-assistant/backend/app/db/bootstrap.py"
+          },
+          {
+            "name": "Ollama",
+            "evidence": "lenny-growth-assistant/backend/app/llm/ollama_provider.py"
+          },
+          {
+            "name": "LLM routing",
+            "evidence": "lenny-growth-assistant/backend/app/agent/router.py, llm/factory.py"
+          },
+          {
+            "name": "YOLOv8",
+            "evidence": "purplle-store-intelligence/pipeline/detector.py"
+          },
+          {
+            "name": "ByteTrack",
+            "evidence": "purplle-store-intelligence/pipeline/tracker.py"
+          },
+          {
+            "name": "Agent envs",
+            "evidence": "Openenv-hackathon/env.py"
+          }
+        ]
+      },
+      {
+        "id": "fe",
+        "title": "Frontend",
+        "items": [
+          {
+            "name": "React",
+            "evidence": "lenny-growth-assistant, purplle-store-intelligence, carbonflow-esg-platform"
+          },
+          {
+            "name": "Next.js",
+            "evidence": "mini-design-canvas, book-manager, Calendar-component"
+          },
+          {
+            "name": "Vite",
+            "evidence": "lenny-growth-assistant, purplle-store-intelligence, Leadflow"
+          },
+          {
+            "name": "Tailwind",
+            "evidence": "book-manager, Leadflow"
+          },
+          {
+            "name": "React Konva",
+            "evidence": "mini-design-canvas"
+          },
+          {
+            "name": "Framer Motion",
+            "evidence": "book-manager"
+          }
+        ]
+      },
+      {
+        "id": "be",
+        "title": "Backend",
+        "items": [
+          {
+            "name": "FastAPI",
+            "evidence": "lenny-growth-assistant, eve-diagnostics-booking, purplle-store-intelligence"
+          },
+          {
+            "name": "Django REST",
+            "evidence": "carbonflow-esg-platform"
+          },
+          {
+            "name": "Express",
+            "evidence": "mini-design-canvas, finance-dashboard-backend, Leadflow"
+          },
+          {
+            "name": "Node.js",
+            "evidence": "realtime-orders"
+          },
+          {
+            "name": "Celery",
+            "evidence": "eve-diagnostics-booking/app/worker.py"
+          },
+          {
+            "name": "Spring Boot",
+            "evidence": "GitHub bio (owner-confirmed; no public repository yet)"
+          }
+        ]
+      },
+      {
+        "id": "data",
+        "title": "Data & infrastructure",
+        "items": [
+          {
+            "name": "PostgreSQL",
+            "evidence": "eve-diagnostics-booking, realtime-orders, lenny-growth-assistant"
+          },
+          {
+            "name": "MongoDB",
+            "evidence": "mini-design-canvas, book-manager"
+          },
+          {
+            "name": "Redis",
+            "evidence": "purplle-store-intelligence (Streams), eve-diagnostics-booking (cache, Celery broker)"
+          },
+          {
+            "name": "SQLite",
+            "evidence": "finance-dashboard-backend, Leadflow"
+          },
+          {
+            "name": "Docker",
+            "evidence": "eve-diagnostics-booking, purplle-store-intelligence, lenny-growth-assistant"
+          },
+          {
+            "name": "WebSockets",
+            "evidence": "realtime-orders, purplle-store-intelligence"
+          },
+          {
+            "name": "GitHub Actions",
+            "evidence": "solari-cookbook/.github/workflows/price-watcher.yml"
+          }
+        ]
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "ai",
+      "title": "Applied AI"
+    },
+    {
+      "id": "backend",
+      "title": "Backend systems"
+    },
+    {
+      "id": "fullstack",
+      "title": "Full-stack applications"
+    },
+    {
+      "id": "data",
+      "title": "Data & computer vision"
+    }
+  ]
+}

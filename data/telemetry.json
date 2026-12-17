@@ -2002,14 +2002,26 @@
     ],
     [
      "2026-12-17",
-     0,
-     0
+     5,
+     1
     ]
    ]
   },
   "events": {
    "asOf": "2026-12-17",
    "latest": [
+    {
+     "type": "PullRequestEvent",
+     "own": true,
+     "repo": "diyaitis/diyaitis",
+     "createdAt": "2026-12-17"
+    },
+    {
+     "type": "PullRequestEvent",
+     "own": true,
+     "repo": "diyaitis/diyaitis",
+     "createdAt": "2026-12-17"
+    },
     {
      "type": "DiscussionEvent",
      "own": false,

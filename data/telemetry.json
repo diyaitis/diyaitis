@@ -3,8 +3,8 @@
  "user": "diyaitis",
  "sections": {
   "profile": {
-   "asOf": "2026-12-20",
-   "publicRepos": 19,
+   "asOf": "2026-12-21",
+   "publicRepos": 20,
    "stars": 0,
    "repos": [
     {
@@ -120,24 +120,30 @@
      "fork": false,
      "branch": "main",
      "archived": false
+    },
+    {
+     "name": "twiggy-genie",
+     "fork": false,
+     "branch": "main",
+     "archived": false
     }
    ]
   },
   "languages": {
-   "asOf": "2026-12-20",
-   "repoCount": 16,
+   "asOf": "2026-12-21",
+   "repoCount": 17,
    "languages": [
     {
      "name": "Python",
      "bytes": 395429
     },
     {
-     "name": "TypeScript",
-     "bytes": 190070
+     "name": "JavaScript",
+     "bytes": 203924
     },
     {
-     "name": "JavaScript",
-     "bytes": 98069
+     "name": "TypeScript",
+     "bytes": 190070
     },
     {
      "name": "Java",
@@ -164,7 +170,7 @@
    "truncated": []
   },
   "calendar": {
-   "asOf": "2026-12-20",
+   "asOf": "2026-12-21",
    "source": "public-calendar",
    "days": [
     [
@@ -1989,13 +1995,18 @@
     ],
     [
      "2026-12-20",
-     0,
-     0
+     1,
+     1
+    ],
+    [
+     "2026-12-21",
+     11,
+     2
     ]
    ]
   },
   "events": {
-   "asOf": "2026-12-20",
+   "asOf": "2026-12-21",
    "latest": [
     {
      "type": "CreateEvent",

@@ -3,14 +3,20 @@
  "user": "diyaitis",
  "sections": {
   "profile": {
-   "asOf": "2026-12-24",
-   "publicRepos": 20,
+   "asOf": "2026-12-25",
+   "publicRepos": 23,
    "stars": 0,
    "repos": [
     {
      "name": "atlas",
      "fork": true,
      "branch": "master",
+     "archived": false
+    },
+    {
+     "name": "boardroomAI",
+     "fork": false,
+     "branch": "main",
      "archived": false
     },
     {
@@ -62,6 +68,12 @@
      "archived": false
     },
     {
+     "name": "ImpactGraph",
+     "fork": false,
+     "branch": "main",
+     "archived": false
+    },
+    {
      "name": "Leadflow--Full-stack-assignment",
      "fork": false,
      "branch": "main",
@@ -104,6 +116,12 @@
      "archived": false
     },
     {
+     "name": "ReplayIQ",
+     "fork": false,
+     "branch": "main",
+     "archived": false
+    },
+    {
      "name": "solari-cookbook",
      "fork": true,
      "branch": "main",
@@ -130,16 +148,16 @@
    ]
   },
   "languages": {
-   "asOf": "2026-12-24",
-   "repoCount": 17,
+   "asOf": "2026-12-25",
+   "repoCount": 20,
    "languages": [
     {
      "name": "Python",
-     "bytes": 395429
+     "bytes": 461250
     },
     {
      "name": "JavaScript",
-     "bytes": 227140
+     "bytes": 297313
     },
     {
      "name": "TypeScript",
@@ -170,7 +188,7 @@
    "truncated": []
   },
   "calendar": {
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-25",
    "source": "public-calendar",
    "days": [
     [
@@ -1456,7 +1474,7 @@
     [
      "2026-09-03",
      8,
-     4
+     3
     ],
     [
      "2026-09-04",
@@ -2015,14 +2033,43 @@
     ],
     [
      "2026-12-24",
-     2,
-     1
+     11,
+     4
+    ],
+    [
+     "2026-12-25",
+     3,
+     2
     ]
    ]
   },
   "events": {
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-25",
    "latest": [
+    {
+     "type": "PushEvent",
+     "own": true,
+     "repo": "diyaitis/twiggy-genie",
+     "createdAt": "2026-12-24"
+    },
+    {
+     "type": "PushEvent",
+     "own": true,
+     "repo": "diyaitis/ImpactGraph",
+     "createdAt": "2026-12-24"
+    },
+    {
+     "type": "PushEvent",
+     "own": true,
+     "repo": "diyaitis/ImpactGraph",
+     "createdAt": "2026-12-24"
+    },
+    {
+     "type": "PullRequestEvent",
+     "own": true,
+     "repo": "diyaitis/ImpactGraph",
+     "createdAt": "2026-12-24"
+    },
     {
      "type": "CreateEvent",
      "own": true,
@@ -2047,33 +2094,6 @@
      "own": true,
      "repo": "diyaitis/twiggy-genie",
      "createdAt": "2026-12-20",
-     "refType": "branch"
-    },
-    {
-     "type": "CreateEvent",
-     "own": true,
-     "repo": "diyaitis/atlas",
-     "createdAt": "2026-12-18",
-     "refType": "branch"
-    },
-    {
-     "type": "CreateEvent",
-     "own": true,
-     "repo": "diyaitis/atlas",
-     "createdAt": "2026-12-18",
-     "refType": "branch"
-    },
-    {
-     "type": "PushEvent",
-     "own": true,
-     "repo": "diyaitis/diyaitis",
-     "createdAt": "2026-12-17"
-    },
-    {
-     "type": "CreateEvent",
-     "own": true,
-     "repo": "diyaitis/diyaitis",
-     "createdAt": "2026-12-17",
      "refType": "branch"
     }
    ]

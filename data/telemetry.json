@@ -3,8 +3,8 @@
  "user": "diyaitis",
  "sections": {
   "profile": {
-   "asOf": "2026-12-29",
-   "publicRepos": 23,
+   "asOf": "2026-12-30",
+   "publicRepos": 25,
    "stars": 0,
    "repos": [
     {
@@ -56,6 +56,12 @@
      "archived": false
     },
     {
+     "name": "email-threat-classifier",
+     "fork": false,
+     "branch": "main",
+     "archived": false
+    },
+    {
      "name": "eve-diagnostics-booking",
      "fork": false,
      "branch": "main",
@@ -81,6 +87,12 @@
     },
     {
      "name": "lenny-growth-assistant",
+     "fork": false,
+     "branch": "main",
+     "archived": false
+    },
+    {
+     "name": "login-anomaly-detector",
      "fork": false,
      "branch": "main",
      "archived": false
@@ -148,8 +160,8 @@
    ]
   },
   "languages": {
-   "asOf": "2026-12-29",
-   "repoCount": 20,
+   "asOf": "2026-12-30",
+   "repoCount": 22,
    "languages": [
     {
      "name": "Python",
@@ -157,7 +169,7 @@
     },
     {
      "name": "JavaScript",
-     "bytes": 332273
+     "bytes": 337104
     },
     {
      "name": "TypeScript",
@@ -188,7 +200,7 @@
    "truncated": []
   },
   "calendar": {
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-30",
    "source": "public-calendar",
    "days": [
     [
@@ -2023,13 +2035,18 @@
     ],
     [
      "2026-12-29",
+     4,
+     2
+    ],
+    [
+     "2026-12-30",
      0,
      0
     ]
    ]
   },
   "events": {
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-30",
    "latest": [
     {
      "type": "PushEvent",
